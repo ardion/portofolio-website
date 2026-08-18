@@ -1,0 +1,6 @@
+# Allow all search engines
+User-agent: *
+Allow: /
+
+# Sitemap link
+Sitemap: https://ardion-massaid.dev/sitemap.xml

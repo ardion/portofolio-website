@@ -1,7 +1,10 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    formats: ['image/webp', 'image/avif'],
+    deviceSizes: [390, 768, 1024, 1280, 1440],
+  },
 };
 
 export default nextConfig;
