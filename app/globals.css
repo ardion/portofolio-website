@@ -1,278 +1,141 @@
 @import "tailwindcss";
 
-/* ============================================================
-   CLASS-BASED DARK MODE (toggle via .dark on <html>)
-   ============================================================ */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ============================================================
-   DESIGN TOKENS — Light mode defaults (not used for main UI)
-   ============================================================ */
 :root {
-  --bg-primary: #ffffff;
-  --bg-surface: #f5f5f5;
-  --bg-surface-2: #ebebeb;
-  --border-color: #e5e5e5;
-  --text-primary: #0a0a0a;
-  --text-secondary: #525252;
-  --text-tertiary: #a3a3a3;
-  --accent: #2bb36a;
-  --accent-hover: #249e5d;
-  --accent-subtle: rgba(43, 179, 106, 0.08);
+  --bg: #f2f5fa;
+  --surface: #e6ebf3;
+  --line: #cfd7e3;
+  --ink: #0a1220;
+  --ink-2: #3a4658;
+  --ink-3: #556275;
+  --accent: #0b7a43;
+  --accent-2: #0369a1;
+  --accent-ink: #ffffff;
+  --glow: rgba(11, 122, 67, 0.25);
+  color-scheme: light;
 }
 
-/* ============================================================
-   DESIGN TOKENS — Dark mode (primary theme)
-   ============================================================ */
+/* Default theme: deep blue-black with Android green and a cyan second accent */
 .dark {
-  --bg-primary: #0a0a0a;
-  --bg-surface: #111111;
-  --bg-surface-2: #171717;
-  --border-color: #262626;
-  --text-primary: #f5f5f5;
-  --text-secondary: #a3a3a3;
-  --text-tertiary: #737373;
+  --bg: #070b12;
+  --surface: #0f1622;
+  --line: #1d2635;
+  --ink: #e8eef7;
+  --ink-2: #a3b0c2;
+  --ink-3: #7d8a9c;
   --accent: #3ddc84;
-  --accent-hover: #57e495;
-  --accent-subtle: rgba(61, 220, 132, 0.08);
+  --accent-2: #38bdf8;
+  --accent-ink: #04140b;
+  --glow: rgba(61, 220, 132, 0.35);
+  color-scheme: dark;
 }
 
-/* ============================================================
-   TAILWIND THEME MAPPING
-   ============================================================ */
 @theme inline {
-  --color-bg-primary: var(--bg-primary);
-  --color-bg-surface: var(--bg-surface);
-  --color-bg-surface-2: var(--bg-surface-2);
-  --color-border-base: var(--border-color);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-tertiary: var(--text-tertiary);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-2: var(--accent-2);
+  --color-accent-ink: var(--accent-ink);
 
-  /* Font families */
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-}
-
-/* ============================================================
-   BASE STYLES
-   ============================================================ */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+  }
+
+  /* The home page snaps loosely from section to section; other pages scroll normally */
+  html:has([data-snap-page]) {
+    scroll-snap-type: y proximity;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  [id] {
+    scroll-margin-top: 4rem;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
-body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-sans), 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.6;
-  letter-spacing: -0.011em;
-  overflow-x: hidden;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  letter-spacing: -0.025em;
-}
-
-/* ============================================================
-   SELECTION COLOR
-   ============================================================ */
-::selection {
-  background-color: rgba(61, 220, 132, 0.2);
-  color: var(--text-primary);
-}
-
-/* ============================================================
-   FOCUS STYLES — Accessible keyboard navigation
-   ============================================================ */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* ============================================================
-   CUSTOM SCROLLBAR (webkit)
-   ============================================================ */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-tertiary);
-}
-
-/* ============================================================
-   REDUCED MOTION
-   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none !important;
+  }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
   }
 }
 
-/* ============================================================
-   UTILITY CLASSES
-   ============================================================ */
-
-/* Section spacing */
-.section-padding {
-  padding-top: 6rem;
-  padding-bottom: 6rem;
-}
-
-@media (min-width: 1024px) {
-  .section-padding {
-    padding-top: 8rem;
-    padding-bottom: 8rem;
-  }
-}
-
-/* Gradient text */
-.text-gradient {
-  background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.text-accent-gradient {
-  background: linear-gradient(135deg, var(--accent) 0%, #57e495 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Container */
-.container-custom {
+@utility container-page {
   width: 100%;
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .container-custom {
-    padding-left: 2rem;
-    padding-right: 2rem;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
   }
 }
 
-/* Dot grid background pattern */
-.dot-grid {
-  background-image: radial-gradient(circle, var(--border-color) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Glow accent */
-.accent-glow {
-  box-shadow: 0 0 20px rgba(61, 220, 132, 0.15), 0 0 60px rgba(61, 220, 132, 0.05);
-}
-
-/* Card hover effect */
-.card-hover {
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
-/* Badge hover */
-.badge-hover {
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-.badge-hover:hover {
-  background-color: var(--accent-subtle);
-  border-color: rgba(61, 220, 132, 0.3);
-  color: var(--accent);
-}
-
-/* Architecture diagram arrows */
-.arch-connector {
-  width: 1px;
-  height: 2rem;
-  background: linear-gradient(to bottom, var(--border-color), var(--accent));
-  margin: 0 auto;
-  position: relative;
-}
-.arch-connector::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
-  border-top: 5px solid var(--accent);
-}
-
-/* Timeline connector */
-.timeline-line {
-  position: absolute;
-  left: 0.75rem;
-  top: 1.5rem;
-  bottom: -1.5rem;
-  width: 1px;
-  background: linear-gradient(to bottom, var(--accent), var(--border-color));
-}
-
-/* Subtle noise texture overlay (optional) */
-.noise-overlay {
-  position: relative;
-}
-.noise-overlay::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Link underline animation */
-.link-hover {
-  position: relative;
-  text-decoration: none;
-}
-.link-hover::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background-color: var(--accent);
-  transition: width 0.2s ease;
-}
-.link-hover:hover::after {
-  width: 100%;
+@utility link-ink {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--line);
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+  &:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
 }

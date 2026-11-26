@@ -1,92 +1,72 @@
-import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Sora, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider } from '@/components/providers/ThemeProvider';
-import Navigation from '@/components/layout/Navigation';
-import Footer from '@/components/layout/Footer';
+import SiteHeader from '@/components/layout/SiteHeader';
+import SiteFooter from '@/components/layout/SiteFooter';
+import Providers from '@/components/motion/Providers';
 import { profile } from '@/data/profile';
+import { isPlaceholder } from '@/lib/utils';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const sora = Sora({ subsets: ['latin'], variable: '--font-sora', display: 'swap' });
+const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-plex-mono',
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '500'],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-  weight: ['400', '500', '600'],
-});
+const description =
+  'Senior Android Developer building banking and enterprise apps with Kotlin and Jetpack Compose.';
 
 export const metadata: Metadata = {
   title: {
-    default: `${profile.name} — Senior Android Developer`,
+    default: `${profile.name}, ${profile.title}`,
     template: `%s | ${profile.name}`,
   },
-  description:
-    'Senior Android Developer specializing in Kotlin, Jetpack Compose, modern Android architecture, and scalable mobile applications.',
-  keywords: [
-    'Android Developer',
-    'Senior Android Developer',
-    'Kotlin',
-    'Jetpack Compose',
-    'Mobile Developer',
-    'Android Engineer',
-    'Clean Architecture',
-    'MVVM',
-    'Android SDK',
-    'Ardion Massaid',
-  ],
+  description,
   authors: [{ name: profile.name }],
   creator: profile.name,
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: profile.siteUrl,
-    title: `${profile.name} — Senior Android Developer`,
-    description:
-      'Senior Android Developer specializing in Kotlin, Jetpack Compose, modern Android architecture, and scalable mobile applications.',
+    ...(isPlaceholder(profile.siteUrl) ? {} : { url: profile.siteUrl }),
+    title: `${profile.name}, ${profile.title}`,
+    description,
     siteName: profile.name,
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${profile.name} — Senior Android Developer`,
-    description:
-      'Senior Android Developer specializing in Kotlin, Jetpack Compose, and modern Android architecture.',
-    creator: profile.twitterHandle,
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f2f5fa' },
+    { media: '(prefers-color-scheme: dark)', color: '#070b12' },
+  ],
+};
+
+// Runs before first paint: dark unless the visitor picked light with the toggle.
+const themeScript = `(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':true;document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} dark`}
-      suppressHydrationWarning
-    >
-      <body className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased">
-        <ThemeProvider>
-          <Navigation />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </ThemeProvider>
+    <html lang="en" className={`${sora.variable} ${plexMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="flex min-h-screen flex-col bg-bg text-ink">
+        <Providers>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[90] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-bg"
+          >
+            Skip to content
+          </a>
+          <SiteHeader />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </Providers>
       </body>
     </html>
   );

@@ -40,7 +40,7 @@ export interface AndroidProject {
   previewType?: 'mobile' | 'desktop' | 'hybrid';
 
   // Status
-  status: 'Production' | 'In Development' | 'Open Source' | 'Personal' | 'Live';
+  status: 'Production' | 'In Development' | 'Open Source' | 'Personal' | 'Live' | 'Archived';
   year: string;
 }
 
@@ -53,11 +53,11 @@ export const androidProjects: AndroidProject[] = [
     shortDescription:
       'Enterprise Android application for monitoring network performance & Telkom system fault handling workflows in real-time.',
     description:
-      'MyTENS Care is a production-grade enterprise Android application developed for PT. Telkom Indonesia, Tbk. Built with native Kotlin, it empowers field engineers and operations teams to monitor internet and network performance, track SLA metrics, and manage end-to-end ticketing and system error resolutions with offline resilience.',
+      'MyTENS Care is Telkom Indonesia\'s Android app for field engineers and operations teams. It monitors internet and network performance, tracks SLA metrics, and handles trouble tickets from report to resolution, even without a connection.',
     category: 'Android',
     featured: true,
 
-    role: 'Senior Android Developer',
+    role: 'Android Developer (Junior to Mid-level)',
     myRole:
       'Architected and developed the native Android application from inception to Play Store publication. Implemented modular Clean Architecture, integrated Hilt for dependency injection, designed modern declarative screens using Jetpack Compose, built resilient networking & error handling layers, and established observability with Firebase Analytics, Remote Config, and Crashlytics.',
     technicalChallenges: [
@@ -115,14 +115,14 @@ export const androidProjects: AndroidProject[] = [
     ],
     primaryLanguage: 'Kotlin',
     githubUrl: undefined,
-    playStoreUrl: 'https://play.google.com/store/search?q=mytens+care&c=apps',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=id.co.telkom.mytenscare',
     screenshots: [
       '/projects/mytens-care/screenshot-1.png',
       '/projects/mytens-care/screenshot-2.png',
     ],
     coverImage: '/projects/mytens-care/cover.png',
     status: 'Production',
-    year: '2023 — Present',
+    year: '2023 – Present',
   },
   {
     id: 'legion-design-system',
@@ -196,7 +196,7 @@ export const androidProjects: AndroidProject[] = [
     screenshots: ['/projects/legion-design-system/screenshot-1.jpg'],
     coverImage: '/projects/legion-design-system/cover.png',
     status: 'Production',
-    year: '2023 — Present',
+    year: '2023 – Present',
   },
   {
     id: 'figma-to-android-generator',
@@ -284,12 +284,12 @@ export const androidProjects: AndroidProject[] = [
     coverImage: '/projects/figma-to-android-generator/cover.png',
     previewType: 'desktop',
     status: 'Production',
-    year: '2024 — Present',
+    year: '2024 – Present',
   },
   {
     id: 'angkasa-app',
     slug: 'angkasa-app',
-    name: 'Angkasa — Flight Booking Application',
+    name: 'Angkasa: Flight Booking Application',
     organization: 'Personal Project',
     shortDescription:
       'Full-stack flight search and ticket booking mobile application built with native Kotlin and a Node.js/Express backend.',
@@ -356,17 +356,17 @@ export const androidProjects: AndroidProject[] = [
     coverImage: '/projects/angkasa-app/cover.jpg',
     previewType: 'mobile',
     status: 'Personal',
-    year: '2020 — 2021',
+    year: '2020 – 2021',
   },
   {
     id: 'booking-meeting-multiplatform',
     slug: 'booking-meeting-multiplatform',
-    name: 'Booking Meeting Infrastructure (BMI) — Multiplatform App',
+    name: 'Booking Meeting Infrastructure (BUMI): Multiplatform App',
     organization: 'PT. Telkominfra',
     shortDescription:
       'Cross-platform room reservation system built with Compose Multiplatform, Clean Architecture, and MVVM across Mobile, Web, and Desktop.',
     description:
-      'Booking Meeting Infrastructure (BMI) is an enterprise-grade room booking system crafted with Compose Multiplatform (KMP) adhering to Clean Code Architecture and MVVM. It delivers a seamless, synchronized user experience across Android, iOS, Web (Wasm/JS), and Desktop (JVM), empowering users to manage room availability calendars, submit room reservations, and review/approve pending booking requests in real-time.',
+      'Booking Meeting Infrastructure (BUMI) is an enterprise-grade room booking system crafted with Compose Multiplatform (KMP) adhering to Clean Code Architecture and MVVM. It delivers a seamless, synchronized user experience across Android, iOS, Web (Wasm/JS), and Desktop (JVM), empowering users to manage room availability calendars, submit room reservations, and review/approve pending booking requests in real-time.',
     category: 'Multiplatform',
     featured: true,
 
@@ -437,29 +437,29 @@ export const androidProjects: AndroidProject[] = [
     ],
     coverImage: '/projects/booking-meeting-multiplatform/mobile-2.jpg',
     previewType: 'hybrid',
-    status: 'Personal',
-    year: '2024 — Present',
+    status: 'Archived', // hosting is no longer online
+    year: '2024 – Present',
   },
   {
     id: 'bale-by-btn',
     slug: 'bale-by-btn',
-    name: 'balé by BTN — Super App Banking',
+    name: 'balé by BTN: Super App Banking',
     organization: 'PT. Bank Tabungan Negara',
     shortDescription:
-      'Official Super App of Bank BTN Indonesia — an all-in-one financial and lifestyle platform integrating banking, property, merchant, residence management, and exclusive priority services.',
+      'Official Super App of Bank BTN Indonesia: an all-in-one financial and lifestyle platform integrating banking, property, merchant, residence management, and exclusive priority services.',
     description:
-      'balé by BTN is the flagship Super App of PT. Bank Tabungan Negara (Persero), Tbk. — one of Indonesia\'s largest state-owned banks. Replacing the legacy BTN Mobile application, balé delivers a unified digital banking ecosystem under a Single Sign-On (SSO) architecture, bringing together Property, Merchant, Business, Residence, and Priority Banking in a single cohesive platform. Built with native Kotlin, Jetpack Compose, and enterprise-grade security, the app is published on both Google Play Store and Apple App Store and serves millions of customers across Indonesia.',
+      'balé by BTN is the flagship Super App of PT. Bank Tabungan Negara (Persero), Tbk., one of Indonesia\'s largest state-owned banks. Replacing the legacy BTN Mobile application, balé delivers a unified digital banking ecosystem under a Single Sign-On (SSO) architecture, bringing together Property, Merchant, Business, Residence, and Priority Banking in a single cohesive platform. Built with native Kotlin, Jetpack Compose, and enterprise-grade security, the app is published on both Google Play Store and Apple App Store and serves millions of customers across Indonesia.',
     category: 'Android',
     featured: true,
 
     role: 'Senior Android Developer',
     myRole:
-      'Contributed as a Senior Android Developer in the core engineering team responsible for building and maintaining the balé by BTN Super App. Developed feature modules across the banking ecosystem, implemented secure financial transaction flows, integrated biometric authentication, engineered real-time balance and transaction dashboards, and ensured Play Store compliance and stability through Firebase Crashlytics and proactive performance optimization.',
+      'Contributed as a Senior Android Developer in the core engineering team responsible for building and maintaining the balé by BTN Super App. Developed feature modules across the banking ecosystem, implemented secure financial transaction flows, engineered real-time balance and transaction dashboards, and helped keep the app stable through Firebase Crashlytics monitoring and performance optimization.',
     technicalChallenges: [
-      'Super App Multi-Module Ecosystem: Architected the app as a modular Super App integrating disparate domains — banking, property, merchant, and residence — under a unified SSO session and navigation graph without tight coupling between modules.',
-      'Financial Security & Biometric Integration: Implemented multi-layer security including biometric authentication (fingerprint & face recognition), PIN encryption, certificate pinning, and secure API token management compliant with OJK banking regulations.',
+      'Super App Multi-Module Ecosystem: Architected the app as a modular Super App integrating disparate domains (banking, property, merchant, and residence) under a unified SSO session and navigation graph without tight coupling between modules.',
+      'Financial Security: Implemented multi-layer security including PIN encryption, certificate pinning, and secure API token management compliant with OJK banking regulations.',
       'Real-time Transaction & Balance Sync: Built high-fidelity real-time transaction dashboards and balance widgets using Kotlin Coroutines & StateFlow to maintain accurate financial data across concurrent async operations.',
-      'Play Store Compliance & App Stability: Maintained sub-1% crash rate while enforcing Google Play banking policy compliance, targeted SDK upgrades, and continuous performance monitoring via Firebase Crashlytics and Profiler.',
+      'App Stability: Maintained sub-1% crash rate through targeted SDK upgrades and continuous performance monitoring via Firebase Crashlytics and Profiler.',
     ],
     architectureDescription:
       'balé by BTN follows a multi-module Clean Architecture with MVVM and Unidirectional Data Flow (UDF). Each banking domain (Property, Merchant, Residence, Business) is encapsulated in its own Gradle feature module, sharing reusable core libraries for networking, authentication, analytics, and UI components. Presentation is driven by Jetpack Compose observing StateFlow from ViewModels, backed by a Domain layer of pure Kotlin Use Cases and a Data layer managing Retrofit REST APIs with secured OkHttp interceptors.',
@@ -478,7 +478,7 @@ export const androidProjects: AndroidProject[] = [
       },
       {
         name: 'Cross-Cutting Concerns',
-        description: 'Biometric Auth, Certificate Pinning, Firebase Analytics, Crashlytics, Remote Config, CI/CD',
+        description: 'Certificate Pinning, Firebase Analytics, Crashlytics, Remote Config, CI/CD',
       },
     ],
     keyDecisions: [
@@ -495,7 +495,7 @@ export const androidProjects: AndroidProject[] = [
       {
         title: 'Banking-Grade Security Stack',
         description:
-          'Implemented biometric authentication, AES-256 encrypted local storage, OkHttp certificate pinning, and secure token refresh flows in compliance with OJK financial security standards.',
+          'Implemented AES-256 encrypted local storage, OkHttp certificate pinning, and secure token refresh flows in compliance with OJK financial security standards.',
       },
       {
         title: 'Single Sign-On (SSO) Ecosystem',
@@ -515,7 +515,6 @@ export const androidProjects: AndroidProject[] = [
       'Retrofit',
       'OkHttp',
       'Room DB',
-      'Biometric Auth',
       'Firebase Crashlytics',
       'Firebase Analytics',
       'Firebase Remote Config',
@@ -531,7 +530,7 @@ export const androidProjects: AndroidProject[] = [
     coverImage: '/projects/bale-by-btn/cover.jpg',
     previewType: 'mobile',
     status: 'Production',
-    year: '2024 — Present',
+    year: '2024 – Present',
   },
 ];
 

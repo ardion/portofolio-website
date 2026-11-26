@@ -23,7 +23,7 @@ export const webProjects: WebProject[] = [
   {
     id: 'astio',
     slug: 'astio',
-    name: 'ASTIO — Enterprise HR & Attendance Portal',
+    name: 'ASTIO: Enterprise HR & Attendance Portal',
     organization: 'PT. Telkom Indonesia',
     role: 'Full Stack Developer (Development & Maintenance)',
     shortDescription:
@@ -56,12 +56,12 @@ export const webProjects: WebProject[] = [
       { title: 'Admin Attendance & GPS Map', src: '/projects/astio/screenshot-2.jpg' },
     ],
     status: 'Live',
-    year: '2022 — Present',
+    year: '2022 – Present',
   },
   {
     id: 'monita',
     slug: 'monita',
-    name: 'MONITA — Network Ticket Distribution & Analytics',
+    name: 'MONITA: Network Ticket Distribution & Analytics',
     organization: 'PT. Telkom Indonesia',
     role: 'Full Stack Developer (Development & Maintenance)',
     shortDescription:
@@ -91,7 +91,7 @@ export const webProjects: WebProject[] = [
       { title: 'Inbox Dispatch & Ticket Table', src: '/projects/monita/screenshot-2.jpg' },
     ],
     status: 'Live',
-    year: '2022 — Present',
+    year: '2022 – Present',
   },
 ];
 
@@ -99,7 +99,7 @@ export const webProjectDetails: AndroidProject[] = [
   {
     id: 'astio',
     slug: 'astio',
-    name: 'ASTIO — Enterprise HR & Operational Attendance Portal',
+    name: 'ASTIO: Enterprise HR & Operational Attendance Portal',
     organization: 'PT. Telkom Indonesia',
     shortDescription:
       'Enterprise workforce management and HR platform powering geo-fenced attendance, monthly technical evaluations, corporate announcements, unit ticket metrics, and operator shift rostering.',
@@ -192,12 +192,12 @@ export const webProjectDetails: AndroidProject[] = [
     coverImage: '/projects/astio/cover.jpg',
     previewType: 'desktop',
     status: 'Live',
-    year: '2022 — Present',
+    year: '2022 – Present',
   },
   {
     id: 'monita',
     slug: 'monita',
-    name: 'MONITA — Network Ticket Distribution & Analytics',
+    name: 'MONITA: Network Ticket Distribution & Analytics',
     organization: 'PT. Telkom Indonesia',
     shortDescription:
       'Automated nationwide network fault ticket dispatching platform with intelligent crew workload balancing, handling duration SLA tracking, and executive monthly performance analytics.',
@@ -281,6 +281,6 @@ export const webProjectDetails: AndroidProject[] = [
     coverImage: '/projects/monita/cover.jpg',
     previewType: 'desktop',
     status: 'Live',
-    year: '2022 — Present',
+    year: '2022 – Present',
   },
 ];

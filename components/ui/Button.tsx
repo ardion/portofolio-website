@@ -1,76 +1,45 @@
-import { cn } from '@/lib/utils';
+import Link from 'next/link';
 import { ReactNode } from 'react';
+import { cn } from '@/lib/utils';
 
-interface ButtonProps {
+interface ButtonLinkProps {
+  href: string;
   children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'ghost' | 'outline';
-  size?: 'sm' | 'md' | 'lg';
-  href?: string;
-  onClick?: () => void;
-  className?: string;
+  variant?: 'primary' | 'secondary';
   external?: boolean;
-  disabled?: boolean;
-  type?: 'button' | 'submit' | 'reset';
-  'aria-label'?: string;
+  className?: string;
 }
 
-export default function Button({
+const base =
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-base font-medium transition-all duration-200 select-none active:scale-[0.98]';
+
+const variants = {
+  // The one glowing element per screen
+  primary: 'bg-accent text-accent-ink hover:shadow-[0_0_28px_var(--glow)]',
+  secondary: 'border border-line text-ink hover:border-accent hover:text-accent',
+};
+
+export default function ButtonLink({
+  href,
   children,
   variant = 'primary',
-  size = 'md',
-  href,
-  onClick,
+  external = false,
   className,
-  external,
-  disabled,
-  type = 'button',
-  'aria-label': ariaLabel,
-}: ButtonProps) {
-  const base =
-    'inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:opacity-50 disabled:cursor-not-allowed select-none cursor-pointer';
+}: ButtonLinkProps) {
+  const classes = cn(base, variants[variant], className);
 
-  const variants = {
-    primary:
-      'bg-[var(--accent)] text-black hover:bg-[var(--accent-hover)] shadow-sm hover:shadow-[0_0_20px_rgba(61,220,132,0.25)] active:scale-[0.98]',
-    secondary:
-      'bg-[var(--bg-surface)] border border-[var(--border-color)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-[0.98]',
-    ghost:
-      'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] active:scale-[0.98]',
-    outline:
-      'border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent-subtle)] active:scale-[0.98]',
-  };
-
-  const sizes = {
-    sm: 'h-8 px-3 text-sm',
-    md: 'h-10 px-5 text-sm',
-    lg: 'h-12 px-7 text-base',
-  };
-
-  const classes = cn(base, variants[variant], sizes[size], className);
-
-  if (href) {
+  if (external || href.startsWith('mailto:')) {
     return (
-      <a
-        href={href}
-        className={classes}
-        target={external ? '_blank' : undefined}
-        rel={external ? 'noopener noreferrer' : undefined}
-        aria-label={ariaLabel}
-      >
+      <a href={href} className={classes} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
         {children}
+        {external && <span className="sr-only"> (opens in a new tab)</span>}
       </a>
     );
   }
 
   return (
-    <button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className={classes}
-      aria-label={ariaLabel}
-    >
+    <Link href={href} className={classes}>
       {children}
-    </button>
+    </Link>
   );
 }

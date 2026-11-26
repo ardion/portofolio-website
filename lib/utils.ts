@@ -2,15 +2,12 @@ export function cn(...classes: (string | undefined | null | false | 0)[]): strin
   return classes.filter(Boolean).join(' ');
 }
 
-export function formatDate(dateStr: string): string {
-  return dateStr;
+/** Values in data/profile.ts written as `[like this]` are unfilled placeholders. */
+export function isPlaceholder(value: string | null | undefined): boolean {
+  return !value || value.includes('[');
 }
 
-export function slugify(str: string): string {
-  return str
-    .toLowerCase()
-    .replace(/\s+/g, '-')
-    .replace(/[^\w-]+/g, '')
-    .replace(/--+/g, '-')
-    .trim();
+/** Two-digit index used by the numbered-entry motif: 1 -> "01". */
+export function indexLabel(i: number): string {
+  return String(i + 1).padStart(2, '0');
 }

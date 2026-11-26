@@ -142,6 +142,13 @@ export const skillCategories: SkillCategory[] = [
       'Jira',
     ],
   },
+  {
+    id: 'statistics',
+    title: 'Statistics & Data Analysis',
+    description: 'Statistical modeling and research',
+    priority: 'tertiary',
+    skills: ['R', 'Python', 'C++', 'Data Analysis', 'SPSS', 'EViews'],
+  },
 ];
 
 // Android stack grouped for the dedicated section
