@@ -10,7 +10,6 @@ const NAV_LINKS = [
   { name: 'About', href: '/#about' },
   { name: 'Experience', href: '/#experience' },
   { name: 'Projects', href: '/#projects' },
-  { name: 'Architecture', href: '/#architecture' },
   { name: 'Skills', href: '/#skills' },
   { name: 'Contact', href: '/#contact' },
 ];
@@ -26,7 +25,7 @@ export default function Navigation() {
       setIsScrolled(window.scrollY > 20);
 
       // Simple active section detection
-      const sections = ['about', 'experience', 'projects', 'architecture', 'skills', 'contact'];
+      const sections = ['about', 'experience', 'projects', 'skills', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
       for (const sectionId of sections) {

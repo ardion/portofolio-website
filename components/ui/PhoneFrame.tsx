@@ -46,9 +46,9 @@ export default function PhoneFrame({
           </div>
 
           {/* Content area */}
-          <div className="h-full">
+          <div className="h-[calc(100%-20px)] w-full overflow-hidden relative">
             {placeholder ? (
-              <div className="h-full flex flex-col items-center justify-center gap-3 pb-12">
+              <div className="h-full flex flex-col items-center justify-center gap-3 pb-10">
                 <div className="w-10 h-10 rounded-xl bg-[var(--accent-subtle)] border border-[rgba(61,220,132,0.2)] flex items-center justify-center">
                   <span className="text-[var(--accent)] font-mono font-bold text-sm">A</span>
                 </div>
@@ -59,7 +59,9 @@ export default function PhoneFrame({
                 </p>
               </div>
             ) : (
-              children
+              <div className="w-full h-full relative overflow-hidden">
+                {children}
+              </div>
             )}
           </div>
         </div>

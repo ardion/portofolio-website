@@ -9,6 +9,7 @@ export const profile = {
   location: '[City, Country]',
   available: true, // Set to false when not open to opportunities
   yearsOfExperience: '5+',
+  avatar: '/profile.jpg',
 
   // Contact — replace placeholders with real values
   email: '[your.email@example.com]',

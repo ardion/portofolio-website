@@ -45,52 +45,16 @@ export default function About() {
           subtitle="Building resilient mobile systems that balance user experience with long-term codebase health."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
-          {/* Main Bio Text */}
-          <div className="lg:col-span-7 space-y-5 text-[var(--text-secondary)] text-base leading-relaxed">
-            <p>
-              I am a <strong className="text-[var(--text-primary)] font-semibold">Senior Android Developer</strong> with over {profile.yearsOfExperience} years of dedicated experience crafting production-grade Android applications. My engineering philosophy revolves around building software that stands the test of time — scalable, testable, and maintainable.
-            </p>
-            <p>
-              Throughout my journey, I have worked across the entire Android stack: from developing responsive, accessible interfaces with <span className="text-[var(--text-primary)]">Jetpack Compose</span> to architecting robust data synchronization layers using <span className="text-[var(--text-primary)]">Coroutines, Flow, and Room</span>.
-            </p>
-            <p>
-              Beyond the platform-specific frameworks, I place a high value on clean software design principles (SOLID, Clean Architecture, Dependency Injection) and cross-functional collaboration with backend, product, and design teams to deliver exceptional end-user products.
-            </p>
-          </div>
-
-          {/* Quick Info Box */}
-          <div className="lg:col-span-5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 space-y-4">
-            <h3 className="font-semibold text-sm text-[var(--text-primary)] uppercase tracking-wider font-mono">
-              Core Competencies
-            </h3>
-            <ul className="space-y-2.5 text-xs font-mono text-[var(--text-secondary)]">
-              <li className="flex items-center justify-between py-1 border-b border-[var(--border-color)]">
-                <span>Specialization</span>
-                <span className="text-[var(--accent)] font-semibold">Android (Native)</span>
-              </li>
-              <li className="flex items-center justify-between py-1 border-b border-[var(--border-color)]">
-                <span>Primary Language</span>
-                <span className="text-[var(--text-primary)]">Kotlin (100% Kotlin-first)</span>
-              </li>
-              <li className="flex items-center justify-between py-1 border-b border-[var(--border-color)]">
-                <span>UI Framework</span>
-                <span className="text-[var(--text-primary)]">Jetpack Compose &amp; XML</span>
-              </li>
-              <li className="flex items-center justify-between py-1 border-b border-[var(--border-color)]">
-                <span>Architecture</span>
-                <span className="text-[var(--text-primary)]">Clean Arch + MVVM / MVI</span>
-              </li>
-              <li className="flex items-center justify-between py-1 border-b border-[var(--border-color)]">
-                <span>Dependency Injection</span>
-                <span className="text-[var(--text-primary)]">Hilt &amp; Koin</span>
-              </li>
-              <li className="flex items-center justify-between py-1">
-                <span>Other Capabilities</span>
-                <span className="text-[var(--text-primary)]">Web (React/Next) &amp; REST APIs</span>
-              </li>
-            </ul>
-          </div>
+        <div className="max-w-3xl space-y-5 text-[var(--text-secondary)] text-base leading-relaxed mb-16">
+          <p>
+            I am a <strong className="text-[var(--text-primary)] font-semibold">Senior Android Developer</strong> with over {profile.yearsOfExperience} years of dedicated experience crafting production-grade Android applications. My engineering philosophy revolves around building software that stands the test of time — scalable, testable, and maintainable.
+          </p>
+          <p>
+            Throughout my journey, I have worked across the entire Android stack: from developing responsive, accessible interfaces with <span className="text-[var(--text-primary)]">Jetpack Compose</span> to architecting robust data synchronization layers using <span className="text-[var(--text-primary)]">Coroutines, Flow, and Room</span>.
+          </p>
+          <p>
+            Beyond the platform-specific frameworks, I place a high value on clean software design principles (SOLID, Clean Architecture, Dependency Injection) and cross-functional collaboration with backend, product, and design teams to deliver exceptional end-user products.
+          </p>
         </div>
 
         {/* Engineering Highlights Grid */}

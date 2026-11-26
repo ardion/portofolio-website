@@ -9,16 +9,17 @@ export interface SkillCategory {
 export const skillCategories: SkillCategory[] = [
   {
     id: 'android',
-    title: 'Android Development',
+    title: 'Android & Multiplatform',
     description: 'Core platform expertise',
     priority: 'primary',
     skills: [
       'Kotlin',
+      'Kotlin Multiplatform (KMP)',
       'Android SDK',
       'Jetpack Compose',
+      'Compose Multiplatform',
       'XML Layouts',
       'RecyclerView',
-      'ConstraintLayout',
       'ViewBinding',
       'Android Jetpack',
       'WorkManager',
@@ -64,7 +65,7 @@ export const skillCategories: SkillCategory[] = [
     title: 'Networking',
     description: 'API communication',
     priority: 'primary',
-    skills: ['Retrofit', 'OkHttp', 'REST API', 'JSON / Gson', 'Moshi', 'GraphQL'],
+    skills: ['Retrofit', 'Ktor Client', 'OkHttp', 'REST API', 'JSON / Gson', 'Moshi', 'GraphQL'],
   },
   {
     id: 'di',
@@ -77,6 +78,21 @@ export const skillCategories: SkillCategory[] = [
     title: 'Storage & Database',
     priority: 'secondary',
     skills: ['Room', 'SQLite', 'DataStore', 'SharedPreferences', 'Firebase Firestore'],
+  },
+  {
+    id: 'security',
+    title: 'Mobile Security',
+    description: 'App hardening & data protection',
+    priority: 'secondary',
+    skills: [
+      'SSL Pinning',
+      'Code Obfuscation',
+      'SQLCipher',
+      'EncryptedSharedPreferences',
+      'Biometric Auth',
+      'ProGuard / R8',
+      'Root Detection',
+    ],
   },
   {
     id: 'testing',
@@ -131,12 +147,12 @@ export const skillCategories: SkillCategory[] = [
 // Android stack grouped for the dedicated section
 export const androidStack = [
   {
-    group: 'Language',
-    items: ['Kotlin', 'Java'],
+    group: 'Language & Platform',
+    items: ['Kotlin', 'Kotlin Multiplatform (KMP)', 'Java'],
   },
   {
     group: 'UI Framework',
-    items: ['Jetpack Compose', 'XML / View System', 'ConstraintLayout', 'RecyclerView'],
+    items: ['Jetpack Compose', 'Compose Multiplatform', 'XML / View System'],
   },
   {
     group: 'Architecture',
@@ -148,7 +164,7 @@ export const androidStack = [
   },
   {
     group: 'Networking',
-    items: ['Retrofit', 'OkHttp', 'Gson / Moshi'],
+    items: ['Retrofit', 'Ktor Client', 'OkHttp', 'Gson / Moshi'],
   },
   {
     group: 'Dependency Injection',
