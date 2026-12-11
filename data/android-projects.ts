@@ -132,13 +132,13 @@ export const androidProjects: AndroidProject[] = [
     shortDescription:
       'Multi-Brand Android design system of Telkom Indonesia providing UI components and foundations for XML and Jetpack Compose.',
     description:
-      'Legion is Telkom Indonesia\'s multi-brand design system. It gives designers and mobile engineers shared design tokens, foundations, and UI components for both XML Views and Jetpack Compose, and ships as a Gradle dependency used across Telkom products.',
+      'Legion is Telkom Indonesia\'s multi-brand design system. It gives designers and mobile engineers shared foundations and UI components for both XML Views and Jetpack Compose, and ships as a Gradle dependency used across Telkom products.',
     category: 'SDK',
     featured: true,
 
     role: 'Lead Android Design System Engineer',
     myRole:
-      'I built the Android side of Legion: UI components that work in both Jetpack Compose and XML Views, design tokens for color, typography, spacing, and elevation, and the Mobile Playground showcase app. I also wrote the developer docs and set up CI/CD to publish the library through Maven/Artifactory.',
+      'I built the Android side of Legion: UI components that work in both Jetpack Compose and XML Views, the foundations (color, typography, spacing, and elevation), and the Mobile Playground showcase app. I also wrote the developer docs and set up CI/CD to publish the library through Maven/Artifactory.',
     technicalChallenges: [
       'Dual-Engine Interoperability: Designed a unified component API that seamlessly bridges modern Jetpack Compose composables with legacy XML View layouts and Custom Views without duplicating styling logic.',
       'Multi-Brand Theming & Dynamic Design Tokens: Developed a scalable theme engine capable of switching multi-brand color palettes, shapes, and typography across diverse Telkom Indonesia product suites at runtime.',
@@ -180,7 +180,7 @@ export const androidProjects: AndroidProject[] = [
       'Jetpack Compose',
       'XML Layouts',
       'Custom Views',
-      'Design Tokens',
+      'Foundations',
       'Multi-Brand Theming',
       'Material 3',
       'Gradle Publishing',
