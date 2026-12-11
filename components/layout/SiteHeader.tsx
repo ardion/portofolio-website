@@ -38,8 +38,11 @@ export default function SiteHeader() {
   }, [open]);
 
   return (
-    // No backdrop-filter here: it would make the fixed full-screen menu a child of the header box
-    <header className="sticky top-0 z-50 border-b border-line/60 bg-bg">
+    // Frosted bar while closed. The blur is dropped when the menu opens: backdrop-filter
+    // would make the fixed full-screen menu a child of the header box.
+    <header
+      className={`sticky top-0 z-50 border-b border-line/60 ${open ? 'bg-bg' : 'bg-bg/70 backdrop-blur-xl'}`}
+    >
       {/* Full-screen menu sits under the bar (z-10 below) so logo and toggle stay clickable */}
       <AnimatePresence>
         {open && (
@@ -77,10 +80,26 @@ export default function SiteHeader() {
         )}
       </AnimatePresence>
 
-      <div className={`container-page relative z-10 flex h-16 items-center justify-between transition-colors duration-300 text-ink`}>
+      <div className="container-page relative z-10 flex h-16 items-center justify-between text-ink">
         <Link href="/" className="text-lg font-medium tracking-tight" onClick={() => setOpen(false)}>
           {profile.name}
         </Link>
+
+        {/* Desktop: the main sections stay one click away; the menu button is for phones */}
+        <nav aria-label="Primary" className="hidden lg:block">
+          <ul className="flex items-center gap-1 text-sm">
+            {MENU.filter((m) => m.href !== '/').map((item) => (
+              <li key={item.label}>
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-11 items-center rounded-full px-4 text-ink-2 transition-colors duration-200 hover:bg-surface hover:text-ink"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="flex items-center gap-1">
           <ThemeToggle />
@@ -91,7 +110,7 @@ export default function SiteHeader() {
             aria-expanded={open}
             aria-controls="site-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-150 hover:bg-surface`}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-150 hover:bg-surface lg:hidden"
           >
             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
               <motion.path animate={open ? { d: 'M6 6L18 18' } : { d: 'M4 8H20' }} transition={{ duration: 0.3 }} />

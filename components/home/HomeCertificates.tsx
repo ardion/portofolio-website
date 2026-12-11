@@ -1,25 +1,22 @@
 import { certificates } from '@/data/certificates';
 import { achievements, scopusProfileUrl } from '@/data/achievements';
 import Reveal from '@/components/motion/Reveal';
-import WordReveal from '@/components/motion/WordReveal';
 import CertificateGallery from './CertificateGallery';
+import SectionHead from './SectionHead';
 import HomeSection from './HomeSection';
 
 export default function HomeCertificates() {
   if (certificates.length === 0 && achievements.length === 0) return null;
 
   return (
-    <HomeSection id="certificates" className="border-t border-line">
-      <div className="mb-10 md:mb-12">
-        <Reveal>
-          <p className="font-mono text-xs text-ink-3">Certificates and achievements</p>
-        </Reveal>
-        <WordReveal
-          id="certificates-title"
-          text="Certifications"
-          className="mt-4 text-4xl font-medium leading-[1.08] tracking-[-0.025em] sm:text-6xl"
-        />
-      </div>
+    <HomeSection id="certificates" className="border-t border-line/60">
+      <SectionHead
+        id="certificates"
+        index="03"
+        label="Certificates and achievements"
+        title="Certifications"
+        className="mb-10 md:mb-12"
+      />
 
       {certificates.length > 0 && <CertificateGallery items={certificates} />}
 

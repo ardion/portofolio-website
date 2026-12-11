@@ -56,14 +56,21 @@ export default function HomeHero() {
         </motion.div>
 
         <div className="lg:col-span-6">
-          <motion.p
-            className="font-mono text-sm text-accent"
+          <motion.div
+            className="flex flex-wrap items-center gap-3"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
           >
-            {profile.name}
-          </motion.p>
+            <p className="font-mono text-sm text-accent">{profile.name}</p>
+            {profile.available && (
+              // The dot marks a real state (open to work), driven by profile.available
+              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-xs text-ink-2">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+                Open to Android roles
+              </p>
+            )}
+          </motion.div>
 
           <h1 id="home-title" className="sr-only">
             {profile.name}, {profile.title}

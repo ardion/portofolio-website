@@ -1,22 +1,25 @@
 import ProjectGrid from '@/components/ui/ProjectGrid';
+import ButtonLink from '@/components/ui/Button';
 import Reveal from '@/components/motion/Reveal';
-import WordReveal from '@/components/motion/WordReveal';
 import { androidSummaries, webSummaries } from '@/lib/projects';
 import HomeSection from './HomeSection';
+import SectionHead from './SectionHead';
 
 export default function HomeProjects() {
   return (
-    <HomeSection id="projects" className="border-t border-line">
-      <div className="mb-8 md:mb-10">
-        <Reveal>
-          <p className="font-mono text-xs text-ink-3">Projects</p>
-        </Reveal>
-        <WordReveal
-          id="projects-title"
-          text="Selected work"
-          className="mt-4 text-4xl font-medium leading-[1.08] tracking-[-0.025em] sm:text-6xl"
-        />
-      </div>
+    <HomeSection id="projects" className="border-t border-line/60">
+      <SectionHead
+        id="projects"
+        index="02"
+        label="Projects"
+        title="Selected work"
+        className="mb-10 md:mb-12"
+        aside={
+          <ButtonLink href="/projects" variant="secondary">
+            Projects page
+          </ButtonLink>
+        }
+      />
       <Reveal delay={0.1}>
         <ProjectGrid android={androidSummaries} web={webSummaries} />
       </Reveal>

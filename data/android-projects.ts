@@ -122,7 +122,7 @@ export const androidProjects: AndroidProject[] = [
     ],
     coverImage: '/projects/mytens-care/cover.png',
     status: 'Production',
-    year: '2023 – Present',
+    year: '2021 – 2023',
   },
   {
     id: 'legion-design-system',
@@ -196,7 +196,7 @@ export const androidProjects: AndroidProject[] = [
     screenshots: ['/projects/legion-design-system/screenshot-1.jpg'],
     coverImage: '/projects/legion-design-system/cover.png',
     status: 'Production',
-    year: '2023 – Present',
+    year: '2024 – 2025',
   },
   {
     id: 'figma-to-android-generator',
@@ -284,7 +284,7 @@ export const androidProjects: AndroidProject[] = [
     coverImage: '/projects/figma-to-android-generator/cover.png',
     previewType: 'desktop',
     status: 'Production',
-    year: '2024 – Present',
+    year: '2024 – 2025',
   },
   {
     id: 'angkasa-app',
@@ -370,7 +370,7 @@ export const androidProjects: AndroidProject[] = [
     category: 'Multiplatform',
     featured: true,
 
-    role: 'Lead Multiplatform Architect & Developer',
+    role: 'Full-Stack Developer',
     myRole:
       'Designed and developed the multiplatform application using Kotlin Multiplatform and Compose Multiplatform. Built shared UI components, shared domain logic, and ViewModel state management adhering to Clean Architecture. Deployed client applications targeting Android, iOS, Web (Wasm/JS), and Desktop.',
     technicalChallenges: [
@@ -438,7 +438,7 @@ export const androidProjects: AndroidProject[] = [
     coverImage: '/projects/booking-meeting-multiplatform/mobile-2.jpg',
     previewType: 'hybrid',
     status: 'Archived', // hosting is no longer online
-    year: '2024 – Present',
+    year: '2025 – 2026',
   },
   {
     id: 'bale-by-btn',
@@ -454,7 +454,7 @@ export const androidProjects: AndroidProject[] = [
 
     role: 'Senior Android Developer',
     myRole:
-      'Contributed as a Senior Android Developer in the core engineering team responsible for building and maintaining the balé by BTN Super App. Developed feature modules across the banking ecosystem, implemented secure financial transaction flows, engineered real-time balance and transaction dashboards, and helped keep the app stable through Firebase Crashlytics monitoring and performance optimization.',
+      'I work in the core team behind the balé by BTN super app. I build feature modules across its banking services, implement secure transaction flows, and build the real-time balance and transaction screens. I also help keep the app stable by watching Firebase Crashlytics and fixing performance issues.',
     technicalChallenges: [
       'Super App Multi-Module Ecosystem: Architected the app as a modular Super App integrating disparate domains (banking, property, merchant, and residence) under a unified SSO session and navigation graph without tight coupling between modules.',
       'Financial Security: Implemented multi-layer security including PIN encryption, certificate pinning, and secure API token management compliant with OJK banking regulations.',
@@ -530,7 +530,7 @@ export const androidProjects: AndroidProject[] = [
     coverImage: '/projects/bale-by-btn/cover.jpg',
     previewType: 'mobile',
     status: 'Production',
-    year: '2024 – Present',
+    year: '2026 – Present',
   },
 ];
 

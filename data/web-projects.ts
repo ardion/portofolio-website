@@ -25,7 +25,7 @@ export const webProjects: WebProject[] = [
     slug: 'astio',
     name: 'ASTIO: Enterprise HR & Attendance Portal',
     organization: 'PT. Telkom Indonesia',
-    role: 'Full Stack Developer (Development & Maintenance)',
+    role: 'Full-Stack Developer',
     shortDescription:
       'Enterprise workforce management and HR platform powering geo-fenced attendance, monthly technical evaluations, corporate announcements, unit ticket metrics, and operator shift rostering.',
     description:
@@ -37,7 +37,7 @@ export const webProjects: WebProject[] = [
       'Unit & Personal Ticket Performance: Real-time analytics dashboard tracking network fault resolution volume, mean time to resolve (MTTR), and individual versus unit-level performance KPIs.',
       'Operator Shift Rostering & Overtime: Dynamic 24/7 operator scheduling engine with automated shift rotation and end-to-end digital overtime (Lembur) submission and approval workflows.',
     ],
-    category: 'Full-Stack',
+    category: 'Web',
     technologies: [
       'CodeIgniter 4',
       'PHP (MVC)',
@@ -56,14 +56,14 @@ export const webProjects: WebProject[] = [
       { title: 'Admin Attendance & GPS Map', src: '/projects/astio/screenshot-2.jpg' },
     ],
     status: 'Live',
-    year: '2022 – Present',
+    year: '2025 – 2026',
   },
   {
     id: 'monita',
     slug: 'monita',
     name: 'MONITA: Network Ticket Distribution & Analytics',
     organization: 'PT. Telkom Indonesia',
-    role: 'Full Stack Developer (Development & Maintenance)',
+    role: 'Full-Stack Developer',
     shortDescription:
       'Automated nationwide network fault ticket dispatching platform with intelligent crew workload balancing, handling duration SLA tracking, and executive monthly performance analytics.',
     description:
@@ -73,7 +73,7 @@ export const webProjects: WebProject[] = [
       'Handling Duration & SLA Tracking: Continuously tracks ticket resolution durations, idle times, and crew break periods while actively monitoring strict SLA thresholds (<24H, >24H, >36H, >48H, >72H).',
       'Executive Work Performance Dashboards: Interactive charting dashboards delivering operational visibility through 30-minute interval ticket volume trends, per-user daily/monthly throughput, and annual comparative analytics.',
     ],
-    category: 'Full-Stack',
+    category: 'Web',
     technologies: [
       'CodeIgniter 4',
       'PHP (MVC)',
@@ -91,7 +91,7 @@ export const webProjects: WebProject[] = [
       { title: 'Inbox Dispatch & Ticket Table', src: '/projects/monita/screenshot-2.jpg' },
     ],
     status: 'Live',
-    year: '2022 – Present',
+    year: '2025 – 2026',
   },
 ];
 
@@ -112,10 +112,10 @@ export const webProjectDetails: AndroidProject[] = [
       'Unit & Personal Ticket Performance: Real-time analytics dashboard tracking network fault resolution volume, mean time to resolve (MTTR), and individual versus unit-level performance KPIs.',
       'Operator Shift Rostering & Overtime: Dynamic 24/7 operator scheduling engine with automated shift rotation and end-to-end digital overtime submission and approval workflows.',
     ],
-    category: 'Full-Stack',
+    category: 'Web',
     featured: false,
 
-    role: 'Full Stack Developer (Development & Maintenance)',
+    role: 'Full-Stack Developer',
     myRole:
       'Spearheaded the full-lifecycle development and ongoing operational maintenance of the ASTIO enterprise platform. Engineered the geo-fenced attendance system with Leaflet.js and HTML5 camera integration, optimized high-throughput MySQL indexing for millions of attendance records, built the online PNP evaluation system with automated grading, implemented the 24/7 operator rostering module, and ensured high availability across corporate servers.',
     technicalChallenges: [
@@ -192,7 +192,7 @@ export const webProjectDetails: AndroidProject[] = [
     coverImage: '/projects/astio/cover.jpg',
     previewType: 'desktop',
     status: 'Live',
-    year: '2022 – Present',
+    year: '2025 – 2026',
   },
   {
     id: 'monita',
@@ -208,10 +208,10 @@ export const webProjectDetails: AndroidProject[] = [
       'Handling Duration & SLA Tracking: Continuously tracks ticket resolution durations, idle times, and crew break periods while actively monitoring strict SLA thresholds (<24H, >24H, >36H, >48H, >72H).',
       'Executive Work Performance Dashboards: Interactive charting dashboards delivering operational visibility through 30-minute interval ticket volume trends, per-user daily/monthly throughput, and annual comparative analytics.',
     ],
-    category: 'Full-Stack',
+    category: 'Web',
     featured: false,
 
-    role: 'Full Stack Developer (Development & Maintenance)',
+    role: 'Full-Stack Developer',
     myRole:
       'Spearheaded development and continuous operational maintenance for MONITA Reborn. Engineered the automated ticket distribution algorithm, designed high-performance MySQL analytical queries to aggregate large incident datasets, integrated dynamic Highcharts data visualizations, and maintained accurate SLA tracking systems for executive reporting.',
     technicalChallenges: [
@@ -281,6 +281,6 @@ export const webProjectDetails: AndroidProject[] = [
     coverImage: '/projects/monita/cover.jpg',
     previewType: 'desktop',
     status: 'Live',
-    year: '2022 – Present',
+    year: '2025 – 2026',
   },
 ];

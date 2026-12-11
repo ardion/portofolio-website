@@ -62,6 +62,11 @@
 
   body {
     background-color: var(--bg);
+    /* Two faint fixed lights give the dark page depth without a pattern */
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, color-mix(in srgb, var(--accent-2) 9%, transparent), transparent 70%),
+      radial-gradient(50rem 36rem at -10% 110%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%);
+    background-attachment: fixed;
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
