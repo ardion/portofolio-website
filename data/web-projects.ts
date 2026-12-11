@@ -27,15 +27,15 @@ export const webProjects: WebProject[] = [
     organization: 'PT. Telkom Indonesia',
     role: 'Full-Stack Developer',
     shortDescription:
-      'Enterprise workforce management and HR platform powering geo-fenced attendance, monthly technical evaluations, corporate announcements, unit ticket metrics, and operator shift rostering.',
+      'Telkom\'s internal workforce platform for geo-fenced attendance, monthly skill tests, company announcements, ticket metrics, and operator shift rosters.',
     description:
-      'ASTIO is an enterprise internal management platform developed for PT. Telkom Indonesia, Tbk. Built with CodeIgniter 4 (PHP MVC), MySQL, and Leaflet.js geospatial mapping, ASTIO powers end-to-end workforce operations across Telkom engineering units through 5 core pillars:',
+      'ASTIO is an internal platform for Telkom Indonesia\'s engineering units, built with CodeIgniter 4 (PHP MVC), MySQL, and Leaflet.js maps. It covers five areas:',
     features: [
-      'Attendance & Geolocation Check-In: Real-time clock-in/clock-out tracking with GPS geofencing, webcam selfie verification, automated distance calculation to office via Leaflet.js, health status indicators (Healthy/Unwell), and flexible work mode selection (WFO/WFH/WFS).',
-      'Monthly Technical Skill Evaluation (PNP Test): Automated online examination portal designed to assess, score, and monitor monthly technical competency benchmarks across field engineering crews.',
-      'Corporate Information & E-Library: Centralized corporate communication hub for distributing internal company announcements, policy updates, operational SOPs, and technical document repositories.',
-      'Unit & Personal Ticket Performance: Real-time analytics dashboard tracking network fault resolution volume, mean time to resolve (MTTR), and individual versus unit-level performance KPIs.',
-      'Operator Shift Rostering & Overtime: Dynamic 24/7 operator scheduling engine with automated shift rotation and end-to-end digital overtime (Lembur) submission and approval workflows.',
+      'Attendance & Geolocation Check-In: Clock-in and clock-out with GPS geofencing, a selfie check through the webcam, distance-to-office calculation with Leaflet.js, a health status check, and a choice of work mode (WFO/WFH/WFS).',
+      'Monthly Technical Skill Evaluation (PNP Test): An online exam that scores field crews\' technical skills every month and tracks the results.',
+      'Corporate Information & E-Library: One place for company announcements, policy updates, operational SOPs, and technical documents.',
+      'Unit & Personal Ticket Performance: Dashboards for network fault resolution volume, mean time to resolve (MTTR), and individual versus unit KPIs.',
+      'Operator Shift Rostering & Overtime: 24/7 operator schedules with automatic shift rotation, plus digital overtime (lembur) submission and approval.',
     ],
     category: 'Web',
     technologies: [
@@ -65,13 +65,13 @@ export const webProjects: WebProject[] = [
     organization: 'PT. Telkom Indonesia',
     role: 'Full-Stack Developer',
     shortDescription:
-      'Automated nationwide network fault ticket dispatching platform with intelligent crew workload balancing, handling duration SLA tracking, and executive monthly performance analytics.',
+      'Nationwide dispatcher for network fault tickets that spreads work across available crews, tracks SLA handling time, and reports monthly performance.',
     description:
-      'MONITA (Monita Reborn) is an operational dispatcher and performance analytics platform engineered for PT. Telkom Indonesia, Tbk. Built using CodeIgniter 4 (PHP MVC), MySQL, and Highcharts, MONITA automates the nationwide distribution of network fault tickets across Indonesia evenly to field engineering crews, tracks resolution SLAs in real-time, and generates multi-dimensional operational intelligence reports.',
+      'MONITA (Monita Reborn) is Telkom Indonesia\'s ticket dispatcher and performance dashboard, built with CodeIgniter 4 (PHP MVC), MySQL, and Highcharts. It spreads network fault tickets from across Indonesia evenly to field crews, tracks SLA handling time as tickets move, and produces operational reports.',
     features: [
-      'Nationwide Automated Ticket Dispatch: Intelligently distributes incoming telecommunication fault tickets across all Indonesian regional territories evenly to available engineering crews based on real-time availability states (Online/Idle/Allocated).',
-      'Handling Duration & SLA Tracking: Continuously tracks ticket resolution durations, idle times, and crew break periods while actively monitoring strict SLA thresholds (<24H, >24H, >36H, >48H, >72H).',
-      'Executive Work Performance Dashboards: Interactive charting dashboards delivering operational visibility through 30-minute interval ticket volume trends, per-user daily/monthly throughput, and annual comparative analytics.',
+      'Nationwide Automated Ticket Dispatch: Assigns incoming fault tickets from every region evenly, based on each crew member\'s current state (Online, Idle, Allocated).',
+      'Handling Duration & SLA Tracking: Tracks resolution time, idle time, and crew breaks against SLA thresholds (<24H, >24H, >36H, >48H, >72H).',
+      'Executive Work Performance Dashboards: Charts of ticket volume in 30-minute intervals, daily and monthly output per user, and year-over-year comparisons.',
     ],
     category: 'Web',
     technologies: [
@@ -102,22 +102,22 @@ export const webProjectDetails: AndroidProject[] = [
     name: 'ASTIO: Enterprise HR & Operational Attendance Portal',
     organization: 'PT. Telkom Indonesia',
     shortDescription:
-      'Enterprise workforce management and HR platform powering geo-fenced attendance, monthly technical evaluations, corporate announcements, unit ticket metrics, and operator shift rostering.',
+      'Telkom\'s internal workforce platform for geo-fenced attendance, monthly skill tests, company announcements, ticket metrics, and operator shift rosters.',
     description:
-      'ASTIO is an enterprise internal management and operational web platform developed for PT. Telkom Indonesia. Built with CodeIgniter 4 (PHP MVC), MySQL, Leaflet.js Maps, and Bootstrap, ASTIO powers end-to-end workforce operations, field crew monitoring, and corporate administration across Telkom engineering units.',
+      'ASTIO is Telkom Indonesia\'s internal web platform for workforce operations, field crew monitoring, and admin work across its engineering units. It is built with CodeIgniter 4 (PHP MVC), MySQL, Leaflet.js maps, and Bootstrap.',
     features: [
-      'Attendance & Geolocation Check-In: Real-time clock-in/out tracking with GPS geofencing, webcam selfie verification, automated distance calculation via Leaflet.js, and work mode selection (WFO/WFH/WFS).',
-      'Monthly Technical Skill Evaluation (PNP Test): Automated online examination portal designed to assess and monitor monthly technical competency benchmarks across field engineering crews.',
-      'Corporate Information Hub & E-Library: Centralized corporate communication hub for distributing internal company announcements, policy updates, and technical SOP repositories.',
-      'Unit & Personal Ticket Performance: Real-time analytics dashboard tracking network fault resolution volume, mean time to resolve (MTTR), and individual versus unit-level performance KPIs.',
-      'Operator Shift Rostering & Overtime: Dynamic 24/7 operator scheduling engine with automated shift rotation and end-to-end digital overtime submission and approval workflows.',
+      'Attendance & Geolocation Check-In: Clock-in and clock-out with GPS geofencing, a selfie check through the webcam, distance-to-office calculation with Leaflet.js, a health status check, and a choice of work mode (WFO/WFH/WFS).',
+      'Monthly Technical Skill Evaluation (PNP Test): An online exam that scores field crews\' technical skills every month and tracks the results.',
+      'Corporate Information & E-Library: One place for company announcements, policy updates, operational SOPs, and technical documents.',
+      'Unit & Personal Ticket Performance: Dashboards for network fault resolution volume, mean time to resolve (MTTR), and individual versus unit KPIs.',
+      'Operator Shift Rostering & Overtime: 24/7 operator schedules with automatic shift rotation, plus digital overtime (lembur) submission and approval.',
     ],
     category: 'Web',
     featured: false,
 
     role: 'Full-Stack Developer',
     myRole:
-      'Spearheaded the full-lifecycle development and ongoing operational maintenance of the ASTIO enterprise platform. Engineered the geo-fenced attendance system with Leaflet.js and HTML5 camera integration, optimized high-throughput MySQL indexing for millions of attendance records, built the online PNP evaluation system with automated grading, implemented the 24/7 operator rostering module, and ensured high availability across corporate servers.',
+      'I built and maintained ASTIO: the geo-fenced attendance system with Leaflet.js and the browser camera, MySQL indexes that keep the attendance tables fast, the online PNP test with automatic grading, and the 24/7 operator roster module. I also kept it running on Telkom\'s internal servers.',
     technicalChallenges: [
       'Geofencing Accuracy & Spoofing Prevention: Implemented dual-layer location validation using the HTML5 Geolocation API combined with server-side spatial coordinate verification in CodeIgniter 4 to eliminate GPS spoofing during check-ins.',
       'Peak Hour Attendance Concurrency: Designed efficient MySQL database schemas and indexing structures to smoothly process thousands of simultaneous clock-in/out requests during shift transitions without latency or connection bottlenecks.',
@@ -200,20 +200,20 @@ export const webProjectDetails: AndroidProject[] = [
     name: 'MONITA: Network Ticket Distribution & Analytics',
     organization: 'PT. Telkom Indonesia',
     shortDescription:
-      'Automated nationwide network fault ticket dispatching platform with intelligent crew workload balancing, handling duration SLA tracking, and executive monthly performance analytics.',
+      'Nationwide dispatcher for network fault tickets that spreads work across available crews, tracks SLA handling time, and reports monthly performance.',
     description:
-      'MONITA (Monita Reborn) is an operational dispatcher and performance analytics platform engineered for PT. Telkom Indonesia. Built using CodeIgniter 4 (PHP MVC), MySQL, and Highcharts, MONITA automates the nationwide distribution of network fault tickets across Indonesia evenly to field engineering crews, tracks resolution SLAs in real-time, and generates multi-dimensional operational intelligence reports.',
+      'MONITA (Monita Reborn) is Telkom Indonesia\'s ticket dispatcher and performance dashboard, built with CodeIgniter 4 (PHP MVC), MySQL, and Highcharts. It spreads network fault tickets from across Indonesia evenly to field crews, tracks SLA handling time as tickets move, and produces operational reports.',
     features: [
-      'Nationwide Automated Ticket Dispatch: Intelligently distributes incoming telecommunication fault tickets across all Indonesian regional territories evenly based on real-time availability states.',
-      'Handling Duration & SLA Tracking: Continuously tracks ticket resolution durations, idle times, and crew break periods while actively monitoring strict SLA thresholds (<24H, >24H, >36H, >48H, >72H).',
-      'Executive Work Performance Dashboards: Interactive charting dashboards delivering operational visibility through 30-minute interval ticket volume trends, per-user daily/monthly throughput, and annual comparative analytics.',
+      'Nationwide Automated Ticket Dispatch: Assigns incoming fault tickets from every region evenly, based on each crew member\'s current state (Online, Idle, Allocated).',
+      'Handling Duration & SLA Tracking: Tracks resolution time, idle time, and crew breaks against SLA thresholds (<24H, >24H, >36H, >48H, >72H).',
+      'Executive Work Performance Dashboards: Charts of ticket volume in 30-minute intervals, daily and monthly output per user, and year-over-year comparisons.',
     ],
     category: 'Web',
     featured: false,
 
     role: 'Full-Stack Developer',
     myRole:
-      'Spearheaded development and continuous operational maintenance for MONITA Reborn. Engineered the automated ticket distribution algorithm, designed high-performance MySQL analytical queries to aggregate large incident datasets, integrated dynamic Highcharts data visualizations, and maintained accurate SLA tracking systems for executive reporting.',
+      'I built and maintained MONITA Reborn: the automatic ticket distribution logic, MySQL queries that aggregate large incident datasets, the Highcharts dashboards, and the SLA tracking used in management reports.',
     technicalChallenges: [
       'Nationwide High-Throughput Ticket Ingestion: Handled continuous incoming streams of network fault tickets from customer service channels across Indonesia concurrently without system delay.',
       'Balanced Workload Allocation Algorithm: Developed an equitable dispatching algorithm that evaluates real-time crew states (Online, Idle, Break, or Allocated) to prevent task bottlenecks on individual engineers.',

@@ -22,6 +22,7 @@ const CAPTIONS: Record<string, string[]> = {
   astio: ['Crew attendance check-in with distance verification', 'Admin attendance report with GPS map'],
   monita: ['Performance analytics and SLA dashboard', 'Inbox WISH and nationwide ticket dispatching'],
   'booking-meeting-multiplatform': ['Login', 'Booking calendar', 'Submissions grid'],
+  'legion-design-system': ['Legion documentation website'],
 };
 
 export async function generateStaticParams() {
@@ -48,9 +49,9 @@ function projectLinks(p: AndroidProject) {
   if (p.liveUrl) links.push({ label: `Open ${p.liveUrl.replace(/^https?:\/\//, '')}`, href: p.liveUrl });
   if (p.docsUrl) links.push({ label: 'Documentation', href: p.docsUrl });
   if (p.playStoreUrl) links.push({ label: 'Google Play', href: p.playStoreUrl });
-  if (p.prototypeUrl) links.push({ label: 'Figma prototype', href: p.prototypeUrl });
+  if (p.apkUrl) links.push({ label: 'Download APK', href: p.apkUrl });
   if (p.githubUrl) links.push({ label: 'Source on GitHub', href: p.githubUrl });
-  if (p.demoUrl && p.demoUrl !== p.prototypeUrl) links.push({ label: 'Demo', href: p.demoUrl });
+  if (p.demoUrl && p.demoUrl !== p.apkUrl) links.push({ label: 'Demo', href: p.demoUrl });
   return links;
 }
 

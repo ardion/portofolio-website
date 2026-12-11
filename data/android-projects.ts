@@ -27,7 +27,7 @@ export interface AndroidProject {
   demoUrl?: string;
   liveUrl?: string;
   docsUrl?: string;
-  prototypeUrl?: string;
+  apkUrl?: string;
   videoUrl?: string;
   customLinks?: { title: string; url: string; variant?: 'primary' | 'secondary' }[];
 
@@ -51,15 +51,15 @@ export const androidProjects: AndroidProject[] = [
     name: 'MyTENS Care',
     organization: 'PT. Telkom Indonesia',
     shortDescription:
-      'Enterprise Android application for monitoring network performance & Telkom system fault handling workflows in real-time.',
+      'Telkom Indonesia\'s Android app for monitoring internet performance and handling errors in Telkom\'s systems.',
     description:
-      'MyTENS Care is Telkom Indonesia\'s Android app for field engineers and operations teams. It monitors internet and network performance, tracks SLA metrics, and handles trouble tickets from report to resolution, even without a connection.',
+      'MyTENS Care is Telkom Indonesia\'s Android app for monitoring internet performance and handling errors in Telkom\'s systems. It is built with native Kotlin on Clean Architecture and MVVM, with Jetpack Compose screens and Firebase for analytics, remote config, and crash reporting.',
     category: 'Android',
     featured: true,
 
     role: 'Android Developer (Junior to Mid-level)',
     myRole:
-      'Architected and developed the native Android application from inception to Play Store publication. Implemented modular Clean Architecture, integrated Hilt for dependency injection, designed modern declarative screens using Jetpack Compose, built resilient networking & error handling layers, and established observability with Firebase Analytics, Remote Config, and Crashlytics.',
+      'I worked on the native Kotlin app across its stack: Clean Architecture with MVVM, Hilt dependency injection, modularization, Jetpack Compose screens, reactive programming, and networking. I also worked on its performance and security, Firebase Analytics, Remote Config, and Crashlytics, and the continuous integration setup.',
     technicalChallenges: [
       'Modularization & Scalability: Structured the project into independent feature modules and core libraries to ensure clean boundary separation and fast incremental builds.',
       'Offline Resilience & Data Sync: Engineered a robust offline-first caching mechanism to allow field engineers to create and review trouble tickets seamlessly during network dead zones.',
@@ -96,22 +96,22 @@ export const androidProjects: AndroidProject[] = [
           'Configured Firebase Crashlytics for instant stack-trace triage, Firebase Analytics for user journey tracking, and Remote Config for dynamic feature toggles without app redeployments.',
       },
     ],
+    // Matches the MyTENS Care entry in the CV
     technologies: [
       'Kotlin',
       'Jetpack Compose',
       'Clean Architecture',
-      'Hilt',
       'MVVM',
+      'Hilt',
       'Modularization',
-      'Coroutines',
-      'StateFlow',
-      'Retrofit',
-      'OkHttp',
-      'Room DB',
-      'Firebase Crashlytics',
+      'Reactive Programming',
+      'Networking',
       'Firebase Analytics',
       'Firebase Remote Config',
-      'CI/CD',
+      'Firebase Crashlytics',
+      'Continuous Integration',
+      'Performance',
+      'Security',
     ],
     primaryLanguage: 'Kotlin',
     githubUrl: undefined,
@@ -132,13 +132,13 @@ export const androidProjects: AndroidProject[] = [
     shortDescription:
       'Multi-Brand Android design system of Telkom Indonesia providing UI components and foundations for XML and Jetpack Compose.',
     description:
-      'Legion Design System is the official enterprise multi-brand design system developed for PT. Telkom Indonesia, Tbk. Built to empower designers and mobile engineers across Telkom digital ecosystem, it provides complete design tokens, foundations, and modular UI components supporting both legacy XML View layouts and modern Jetpack Compose. Distributed as an inject-ready Android Gradle dependency across all Telkom products.',
+      'Legion is Telkom Indonesia\'s multi-brand design system. It gives designers and mobile engineers shared design tokens, foundations, and UI components for both XML Views and Jetpack Compose, and ships as a Gradle dependency used across Telkom products.',
     category: 'SDK',
     featured: true,
 
     role: 'Lead Android Design System Engineer',
     myRole:
-      'Engineered the Android platform implementation of the Legion Design System. Architected interoperable UI components supporting both Jetpack Compose and XML Views, standardized design tokens (colors, typography, spacing, elevation), built the interactive Mobile Playground application, wrote comprehensive developer documentation, and established automated CI/CD dependency distribution via Maven/Artifactory.',
+      'I built the Android side of Legion: UI components that work in both Jetpack Compose and XML Views, design tokens for color, typography, spacing, and elevation, and the Mobile Playground showcase app. I also wrote the developer docs and set up CI/CD to publish the library through Maven/Artifactory.',
     technicalChallenges: [
       'Dual-Engine Interoperability: Designed a unified component API that seamlessly bridges modern Jetpack Compose composables with legacy XML View layouts and Custom Views without duplicating styling logic.',
       'Multi-Brand Theming & Dynamic Design Tokens: Developed a scalable theme engine capable of switching multi-brand color palettes, shapes, and typography across diverse Telkom Indonesia product suites at runtime.',
@@ -192,8 +192,15 @@ export const androidProjects: AndroidProject[] = [
     githubUrl: undefined,
     docsUrl: 'https://legion.digitaltelkom.id',
     demoUrl: 'http://bit.ly/3CJ3TGc',
-    prototypeUrl: 'http://bit.ly/3CJ3TGc',
-    screenshots: ['/projects/legion-design-system/screenshot-1.jpg'],
+    apkUrl: 'http://bit.ly/3CJ3TGc',
+    screenshots: [
+      '/projects/legion-design-system/cover.png',
+      '/projects/legion-design-system/screenshot-1.jpg',
+    ],
+    // Documentation website (wide) plus the Android showcase app (phone)
+    desktopScreenshots: ['/projects/legion-design-system/cover.png'],
+    mobileScreenshots: ['/projects/legion-design-system/screenshot-1.jpg'],
+    previewType: 'hybrid',
     coverImage: '/projects/legion-design-system/cover.png',
     status: 'Production',
     year: '2024 – 2025',
@@ -206,13 +213,13 @@ export const androidProjects: AndroidProject[] = [
     shortDescription:
       'Automated code generation tool translating Figma designs via JSON & YAML schemas into native Android Kotlin code using Python.',
     description:
-      'An intelligent developer productivity pipeline and compiler tool that transforms Figma designs into production-ready Android projects. It extracts Figma design node trees into JSON, maps and normalizes the structure into structured YAML schemas, and uses custom Python compilation engines to generate clean Kotlin Activities, RecyclerView Adapters, and XML/Compose layouts directly in Android Studio.',
+      'A tool that turns Figma designs into Android code. It pulls the Figma node tree as JSON, normalizes it into YAML schemas, and a Python generator then writes Kotlin Activities, RecyclerView Adapters, and XML or Compose layouts. It runs in the browser and as an Android Studio plugin.',
     category: 'Tool',
     featured: true,
 
     role: 'Lead Tooling & Android Engineer',
     myRole:
-      'Architected the end-to-end Figma-to-Android transformation pipeline. Built the Figma REST API extractor (Figma -> JSON), engineered the intermediate YAML schema mapper (JSON -> YAML), developed the Python code generation engine (YAML -> Kotlin/XML), and integrated Legion Design System components for both the web interface and Android Studio plugin.',
+      'I built the whole pipeline: the Figma REST API extractor (Figma to JSON), the YAML schema mapper (JSON to YAML), and the Python generator (YAML to Kotlin/XML). I also connected it to Legion Design System components in both the web interface and the Android Studio plugin.',
     technicalChallenges: [
       'Multi-Stage Transformation Pipeline: Engineering a robust, lossless pipeline converting Figma REST API responses into JSON, transforming them into clean YAML intermediate schemas, and mapping YAML to idiomatic Kotlin/XML code via Python.',
       'Figma Auto-Layout to Android Constraints: Accurately mapping Figma flexbox auto-layout properties (hug, fill, fixed) into Android ConstraintLayout constraints, guidelines, and item views.',
@@ -294,13 +301,13 @@ export const androidProjects: AndroidProject[] = [
     shortDescription:
       'Full-stack flight search and ticket booking mobile application built with native Kotlin and a Node.js/Express backend.',
     description:
-      'Angkasa is an end-to-end flight booking application for searching, selecting, and booking airplane tickets across multiple airlines. Built with native Kotlin on Android and powered by a custom Node.js REST API with MySQL, JWT authentication, Multer asset management, and AWS deployment, it delivers a smooth travel booking experience with real-time flight search filters, seat class selection, and secure authentication.',
+      'Angkasa is a flight booking app for searching, choosing, and booking plane tickets across airlines. The Android app is native Kotlin, backed by a Node.js REST API with MySQL, JWT authentication, Multer uploads, and AWS hosting. It covers flight search filters, seat class selection, and secure sign-in.',
     category: 'Android',
     featured: true,
 
     role: 'Full Stack Mobile & Backend Engineer',
     myRole:
-      'Engineered the native Kotlin Android application and developed the RESTful backend API using Node.js, Express.js, and MySQL. Implemented secure JWT user authentication with Bcrypt password hashing, RESTful flight search endpoints, seat and class filtering, and deployed the backend service on AWS.',
+      'I built both sides: the native Kotlin Android app and the Node.js, Express.js, and MySQL REST API. That included JWT sign-in with Bcrypt password hashing, flight search endpoints, seat and class filters, and deploying the API on AWS.',
     technicalChallenges: [
       'End-to-End Full Stack Integration: Building both the client-side native Kotlin mobile UI and the backend REST API infrastructure from scratch, ensuring seamless data contracts and robust error handling.',
       'Secure Authentication & Session Management: Implementing JWT stateless token authentication, Bcrypt password hashing, and secure token storage for mobile client authorization.',
@@ -366,13 +373,13 @@ export const androidProjects: AndroidProject[] = [
     shortDescription:
       'Cross-platform room reservation system built with Compose Multiplatform, Clean Architecture, and MVVM across Mobile, Web, and Desktop.',
     description:
-      'Booking Meeting Infrastructure (BUMI) is an enterprise-grade room booking system crafted with Compose Multiplatform (KMP) adhering to Clean Code Architecture and MVVM. It delivers a seamless, synchronized user experience across Android, iOS, Web (Wasm/JS), and Desktop (JVM), empowering users to manage room availability calendars, submit room reservations, and review/approve pending booking requests in real-time.',
+      'Booking Meeting Infrastructure (BUMI) is a room booking system built with Kotlin Multiplatform and Compose Multiplatform, using Clean Architecture and MVVM. One codebase runs on Android, iOS, Web (Wasm/JS), and Desktop (JVM) against a PHP back end, where users check room availability, submit bookings, and approve or reject pending requests.',
     category: 'Multiplatform',
     featured: true,
 
     role: 'Full-Stack Developer',
     myRole:
-      'Designed and developed the multiplatform application using Kotlin Multiplatform and Compose Multiplatform. Built shared UI components, shared domain logic, and ViewModel state management adhering to Clean Architecture. Deployed client applications targeting Android, iOS, Web (Wasm/JS), and Desktop.',
+      'I designed and built the app with Kotlin Multiplatform and Compose Multiplatform: shared UI components, shared domain logic, and ViewModel state following Clean Architecture. I shipped clients for Android, iOS, Web (Wasm/JS), and Desktop, and built the PHP back end they connect to.',
     technicalChallenges: [
       'Compose Multiplatform Shared UI Rendering: Writing unified Compose UI components that render pixel-perfect across Android, iOS, Web (JS/Wasm), and Desktop (JVM) without per-platform layout fragmentation.',
       'Clean Architecture in Kotlin Multiplatform: Structuring core business logic, use cases, models, and repositories within shared KMP modules while maintaining platform-agnostic dependencies.',
@@ -412,6 +419,7 @@ export const androidProjects: AndroidProject[] = [
       'MVVM',
       'Ktor Client',
       'Koin DI',
+      'PHP (back end)',
       'Android / iOS',
       'Web (Wasm / JS)',
       'Desktop (JVM)',
@@ -448,7 +456,7 @@ export const androidProjects: AndroidProject[] = [
     shortDescription:
       'Official Super App of Bank BTN Indonesia: an all-in-one financial and lifestyle platform integrating banking, property, merchant, residence management, and exclusive priority services.',
     description:
-      'balé by BTN is the flagship Super App of PT. Bank Tabungan Negara (Persero), Tbk., one of Indonesia\'s largest state-owned banks. Replacing the legacy BTN Mobile application, balé delivers a unified digital banking ecosystem under a Single Sign-On (SSO) architecture, bringing together Property, Merchant, Business, Residence, and Priority Banking in a single cohesive platform. Built with native Kotlin, Jetpack Compose, and enterprise-grade security, the app is published on both Google Play Store and Apple App Store and serves millions of customers across Indonesia.',
+      'balé by BTN is the super app of PT. Bank Tabungan Negara (Persero), Tbk., one of Indonesia\'s largest state-owned banks. It replaces the old BTN Mobile app and brings banking, Property, Merchant, Business, Residence, and Priority Banking together behind a single sign-on. It is built with native Kotlin and Jetpack Compose, published on Google Play and the App Store, and used by millions of customers across Indonesia.',
     category: 'Android',
     featured: true,
 
